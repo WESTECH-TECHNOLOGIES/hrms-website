@@ -329,116 +329,116 @@ $myTeamActive = in_array($currentStem, [
     </div>
 
     <div class="sidebar-scroll">
-        <a href="/HRMS/public/dashboard.php" class="sidebar-link sidebar-link--home <?= $isCurrent('dashboard') ? 'active' : '' ?>">
+        <a href="dashboard.php" class="sidebar-link sidebar-link--home <?= $isCurrent('dashboard') ? 'active' : '' ?>">
             <i class="fa-solid fa-house"></i>
             <span class="sidebar-label">Home</span>
         </a>
 
         <section class="sidebar-section <?= $meActive ? 'active' : '' ?>">
-            <a href="/HRMS/public/user-attendance.php" id="sidebar-me-link" class="sidebar-link sidebar-section-link <?= $meActive ? 'active' : '' ?>">
+            <a href="user-attendance.php" id="sidebar-me-link" class="sidebar-link sidebar-section-link <?= $meActive ? 'active' : '' ?>">
                 <i class="fa-solid fa-user"></i>
                 <span class="sidebar-label">Me</span>
             </a>
 
             <div class="sidebar-submenu">
-                <a href="/HRMS/public/user-attendance.php" class="sidebar-subitem <?= $isCurrent('user-attendance') ? 'active' : '' ?>" data-sidebar-path="user-attendance" data-sidebar-section="me">
+                <a href="user-attendance.php" class="sidebar-subitem <?= $isCurrent('user-attendance') ? 'active' : '' ?>" data-sidebar-path="user-attendance" data-sidebar-section="me">
                     Attendance
                 </a>
 
                 <div class="sidebar-expandable <?= $isCurrent('timesheet') ? 'active' : '' ?>" data-sidebar-group="me-timesheet">
-                    <a href="/HRMS/public/timesheet.php" class="sidebar-subitem sidebar-subitem--trigger <?= $isCurrent('timesheet') ? 'active' : '' ?>" data-sidebar-path="timesheet" data-sidebar-section="me">
+                    <a href="timesheet.php" class="sidebar-subitem sidebar-subitem--trigger <?= $isCurrent('timesheet') ? 'active' : '' ?>" data-sidebar-path="timesheet" data-sidebar-section="me">
                         Timesheet
                         <i class="fa-solid fa-chevron-down chevron"></i>
                     </a>
                     <div class="sidebar-expandable-panel">
-                        <a href="/HRMS/public/timesheet.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('timesheet') ? 'active' : '' ?>" data-sidebar-path="timesheet" data-sidebar-section="me">
+                        <a href="timesheet.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('timesheet') ? 'active' : '' ?>" data-sidebar-path="timesheet" data-sidebar-section="me">
                             All Timesheets
                         </a>
-                        <a href="/HRMS/public/timesheet.php#past-due" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="past-due" data-sidebar-section="me">
+                        <a href="timesheet.php#past-due" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="past-due" data-sidebar-section="me">
                             Past Due
                         </a>
-                        <a href="/HRMS/public/timesheet.php#rejected" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="rejected" data-sidebar-section="me">
+                        <a href="timesheet.php#rejected" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="rejected" data-sidebar-section="me">
                             Rejected Timesheets
                         </a>
-                        <a href="/HRMS/public/timesheet.php#project-time" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="project-time" data-sidebar-section="me">
+                        <a href="timesheet.php#project-time" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="project-time" data-sidebar-section="me">
                             Project Time
                         </a>
-                        <a href="/HRMS/public/timesheet.php#summary" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="summary" data-sidebar-section="me">
+                        <a href="timesheet.php#summary" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="summary" data-sidebar-section="me">
                             Time Summary
                         </a>
-                        <a href="/HRMS/public/timesheet.php#tasks" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="tasks" data-sidebar-section="me">
+                        <a href="timesheet.php#tasks" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="tasks" data-sidebar-section="me">
                             My Tasks
                         </a>
-                        <a href="/HRMS/public/timesheet.php#projects" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="projects" data-sidebar-section="me">
+                        <a href="timesheet.php#projects" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-path="timesheet" data-sidebar-hash="projects" data-sidebar-section="me">
                             Projects Allocated
                         </a>
                     </div>
                 </div>
 
-                <a href="/HRMS/public/user-leave.php" class="sidebar-subitem <?= $isCurrent('user-leave') ? 'active' : '' ?>" data-sidebar-path="user-leave" data-sidebar-section="me">
+                <a href="user-leave.php" class="sidebar-subitem <?= $isCurrent('user-leave') ? 'active' : '' ?>" data-sidebar-path="user-leave" data-sidebar-section="me">
                     Leave
                 </a>
 
                 <div class="sidebar-expandable <?= in_array($currentStem, ['user-performance', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-performance-meetings'], true) ? 'active' : '' ?>" data-sidebar-group="me-performance">
-                    <a href="/HRMS/public/user-performance.php" class="sidebar-subitem sidebar-subitem--trigger <?= in_array($currentStem, ['user-performance', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-performance-meetings'], true) ? 'active' : '' ?>" data-sidebar-path="user-performance" data-sidebar-section="me">
+                    <a href="user-performance.php" class="sidebar-subitem sidebar-subitem--trigger <?= in_array($currentStem, ['user-performance', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-performance-meetings'], true) ? 'active' : '' ?>" data-sidebar-path="user-performance" data-sidebar-section="me">
                         Performance
                         <i class="fa-solid fa-chevron-down chevron"></i>
                     </a>
                     <div class="sidebar-expandable-panel">
-                        <a href="/HRMS/public/user-performance.php" class="sidebar-subitem sidebar-subitem--nested <?= in_array($currentStem, ['user-performance', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-performance-meetings'], true) ? 'active' : '' ?>" data-sidebar-path="user-performance" data-sidebar-section="me">
+                        <a href="user-performance.php" class="sidebar-subitem sidebar-subitem--nested <?= in_array($currentStem, ['user-performance', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-performance-meetings'], true) ? 'active' : '' ?>" data-sidebar-path="user-performance" data-sidebar-section="me">
                             KRAs
                         </a>
-                        <a href="/HRMS/public/user-performance-meetings.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-meetings') ? 'active' : '' ?>" data-sidebar-path="user-performance-meetings" data-sidebar-section="me">
+                        <a href="user-performance-meetings.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-meetings') ? 'active' : '' ?>" data-sidebar-path="user-performance-meetings" data-sidebar-section="me">
                             1:1 Meetings
                         </a>
-                        <a href="/HRMS/public/user-performance-feedback.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-feedback') ? 'active' : '' ?>" data-sidebar-path="user-performance-feedback" data-sidebar-section="me">
+                        <a href="user-performance-feedback.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-feedback') ? 'active' : '' ?>" data-sidebar-path="user-performance-feedback" data-sidebar-section="me">
                             Feedback
                         </a>
-                        <a href="/HRMS/public/user-performance-pip.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-pip') ? 'active' : '' ?>" data-sidebar-path="user-performance-pip" data-sidebar-section="me">
+                        <a href="user-performance-pip.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-pip') ? 'active' : '' ?>" data-sidebar-path="user-performance-pip" data-sidebar-section="me">
                             PIP
                         </a>
-                        <a href="/HRMS/public/user-performance-reviews.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-reviews') ? 'active' : '' ?>" data-sidebar-path="user-performance-reviews" data-sidebar-section="me">
+                        <a href="user-performance-reviews.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-reviews') ? 'active' : '' ?>" data-sidebar-path="user-performance-reviews" data-sidebar-section="me">
                             Reviews
                         </a>
-                        <a href="/HRMS/public/user-performance-skills.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-skills') ? 'active' : '' ?>" data-sidebar-path="user-performance-skills" data-sidebar-section="me">
+                        <a href="user-performance-skills.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-skills') ? 'active' : '' ?>" data-sidebar-path="user-performance-skills" data-sidebar-section="me">
                             Skills
                         </a>
-                        <a href="/HRMS/public/user-performance-competencies.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-competencies') ? 'active' : '' ?>" data-sidebar-path="user-performance-competencies" data-sidebar-section="me">
+                        <a href="user-performance-competencies.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('user-performance-competencies') ? 'active' : '' ?>" data-sidebar-path="user-performance-competencies" data-sidebar-section="me">
                             Competencies & Core values
                         </a>
                     </div>
                 </div>
 
-                <a href="/HRMS/public/user-expenses.php" class="sidebar-subitem <?= $isCurrent('user-expenses') ? 'active' : '' ?>" data-sidebar-path="user-expenses" data-sidebar-section="me">
+                <a href="user-expenses.php" class="sidebar-subitem <?= $isCurrent('user-expenses') ? 'active' : '' ?>" data-sidebar-path="user-expenses" data-sidebar-section="me">
                     Expenses & Travel
                 </a>
-                <a href="/HRMS/public/user-support.php" class="sidebar-subitem <?= $isCurrent('user-support') ? 'active' : '' ?>" data-sidebar-path="user-support" data-sidebar-section="me">
+                <a href="user-support.php" class="sidebar-subitem <?= $isCurrent('user-support') ? 'active' : '' ?>" data-sidebar-path="user-support" data-sidebar-section="me">
                     Helpdesk
                 </a>
             </div>
         </section>
 
         <section class="sidebar-section <?= $myTeamActive ? 'active' : '' ?>">
-            <a href="/HRMS/public/myteam_leave_overview.php" id="sidebar-my-team-link" class="sidebar-link sidebar-section-link <?= $myTeamActive ? 'active' : '' ?>">
+            <a href="myteam_leave_overview.php" id="sidebar-my-team-link" class="sidebar-link sidebar-section-link <?= $myTeamActive ? 'active' : '' ?>">
                 <i class="fa-solid fa-people-group"></i>
                 <span class="sidebar-label">My Team</span>
             </a>
 
             <div class="sidebar-submenu">
-                <a href="/HRMS/public/myteam_leave_overview.php" class="sidebar-subitem <?= $isCurrent('myteam_leave_overview') ? 'active' : '' ?>" id="sidebar-myteam-leave-overview-link" data-sidebar-path="myteam_leave_overview" data-sidebar-section="myteam">
+                <a href="myteam_leave_overview.php" class="sidebar-subitem <?= $isCurrent('myteam_leave_overview') ? 'active' : '' ?>" id="sidebar-myteam-leave-overview-link" data-sidebar-path="myteam_leave_overview" data-sidebar-section="myteam">
                     Summary
                 </a>
 
                 <div class="sidebar-expandable <?= $myTeamActive ? 'active' : '' ?>" data-sidebar-group="myteam-leave">
-                    <a href="/HRMS/public/myteam_leave_overview.php" class="sidebar-subitem sidebar-subitem--trigger <?= $isCurrent('myteam_leave_overview') ? 'active' : '' ?>" data-sidebar-path="myteam_leave_overview" data-sidebar-section="myteam">
+                    <a href="myteam_leave_overview.php" class="sidebar-subitem sidebar-subitem--trigger <?= $isCurrent('myteam_leave_overview') ? 'active' : '' ?>" data-sidebar-path="myteam_leave_overview" data-sidebar-section="myteam">
                         Leave
                         <i class="fa-solid fa-chevron-down chevron"></i>
                     </a>
                     <div class="sidebar-expandable-panel">
-                        <a href="/HRMS/public/myteam_leave_overview.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('myteam_leave_overview') ? 'active' : '' ?>" data-sidebar-path="myteam_leave_overview" data-sidebar-section="myteam">
+                        <a href="myteam_leave_overview.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('myteam_leave_overview') ? 'active' : '' ?>" data-sidebar-path="myteam_leave_overview" data-sidebar-section="myteam">
                             Leave Overview
                         </a>
-                        <a href="/HRMS/public/myteam_leave_approvals.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('myteam_leave_approvals') ? 'active' : '' ?>" id="sidebar-myteam-leave-approvals-link" data-sidebar-path="myteam_leave_approvals" data-sidebar-section="myteam">
+                        <a href="myteam_leave_approvals.php" class="sidebar-subitem sidebar-subitem--nested <?= $isCurrent('myteam_leave_approvals') ? 'active' : '' ?>" id="sidebar-myteam-leave-approvals-link" data-sidebar-path="myteam_leave_approvals" data-sidebar-section="myteam">
                             Leave Approvals
                         </a>
                         <a href="#" class="sidebar-subitem sidebar-subitem--nested" data-sidebar-section="myteam">
@@ -468,7 +468,7 @@ $myTeamActive = in_array($currentStem, [
                 <a href="#" class="sidebar-subitem" data-sidebar-section="myteam">
                     Profile Changes
                 </a>
-                <a href="#" class="sidebar-subitem" data-sidebar-section="myteam">
+                <a href="myteam_performance.php" class="sidebar-subitem" data-sidebar-path="myteam_performance" data-sidebar-section="myteam">
                     Performance
                 </a>
                 <a href="#" class="sidebar-subitem" data-sidebar-section="myteam">
@@ -477,20 +477,20 @@ $myTeamActive = in_array($currentStem, [
             </div>
         </section>
 
-        <a href="/HRMS/public/requests.php" class="sidebar-link sidebar-link--home <?= $isCurrent('requests') ? 'active' : '' ?>">
+        <a href="requests.php" class="sidebar-link sidebar-link--home <?= $isCurrent('requests') ? 'active' : '' ?>">
             <i class="fa-solid fa-inbox"></i>
             <span class="sidebar-label">Inbox</span>
             <span class="sidebar-count">25</span>
         </a>
 
-        <a href="/HRMS/public/payroll.php" class="sidebar-link sidebar-link--home <?= $isCurrent('payroll') ? 'active' : '' ?>">
+        <a href="payroll.php" class="sidebar-link sidebar-link--home <?= $isCurrent('payroll') ? 'active' : '' ?>">
             <i class="fa-solid fa-wallet"></i>
             <span class="sidebar-label">My Finances</span>
         </a>
     </div>
 
     <div class="sidebar-footer">
-        <a href="/HRMS/public/index.php" class="sidebar-link sidebar-link--home">
+        <a href="index.php" class="sidebar-link sidebar-link--home">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span class="sidebar-label" style="color:#ef4444 !important;">Logout</span>
         </a>

@@ -123,13 +123,25 @@ function initSidebarFlyouts() {
         }, 160);
     });
 
+    const sectionLinks = [
+        { id: 'sidebar-me-link', paths: ['user-attendance', 'timesheet', 'user-leave', 'user-performance', 'user-performance-meetings', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-expenses', 'user-support'] },
+        { id: 'sidebar-my-team-link', paths: ['myteam_leave_overview', 'myteam_leave_approvals', 'myteam_leave_direct', 'myteam_leave_indirect', 'myteam_leave_digital_services'] },
+    ];
+
     const activateMatchingItem = () => {
+        const dynCurrentPath = normalizeRoute(window.location.pathname);
+        const dynCurrentHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+
+        document.querySelectorAll('.sidebar .active, .sidebar-flyout-panel .active, [data-sidebar-path].active').forEach((item) => {
+            item.classList.remove('active');
+        });
+
         document.querySelectorAll('[data-sidebar-path]').forEach((item) => {
             const path = normalizeRoute(item.getAttribute('data-sidebar-path') || '');
             const hash = (item.getAttribute('data-sidebar-hash') || '').toLowerCase();
 
-            if (path !== currentPath) return;
-            if (hash && hash !== currentHash) return;
+            if (path !== dynCurrentPath) return;
+            if (hash !== dynCurrentHash) return;
 
             item.classList.add('active');
             const section = item.closest('.sidebar-section');
@@ -137,26 +149,24 @@ function initSidebarFlyouts() {
             const expandable = item.closest('.sidebar-expandable');
             if (expandable) {
                 expandable.classList.add('active');
+                const trigger = expandable.querySelector('.sidebar-subitem--trigger, .sidebar-link');
+                if (trigger) trigger.classList.add('active');
+            }
+        });
+
+        sectionLinks.forEach(({ id, paths }) => {
+            const link = document.getElementById(id);
+            if (!link) return;
+            if (paths.includes(dynCurrentPath)) {
+                link.classList.add('active');
+                const section = link.closest('.sidebar-section');
+                if (section) section.classList.add('active');
             }
         });
     };
 
     activateMatchingItem();
-
-    const sectionLinks = [
-        { id: 'sidebar-me-link', paths: ['user-attendance', 'timesheet', 'user-leave', 'user-performance', 'user-performance-meetings', 'user-performance-feedback', 'user-performance-pip', 'user-performance-reviews', 'user-performance-skills', 'user-performance-competencies', 'user-expenses', 'user-support'] },
-        { id: 'sidebar-my-team-link', paths: ['myteam_leave_overview', 'myteam_leave_approvals', 'myteam_leave_direct', 'myteam_leave_indirect', 'myteam_leave_digital_services'] },
-    ];
-
-    sectionLinks.forEach(({ id, paths }) => {
-        const link = document.getElementById(id);
-        if (!link) return;
-        if (paths.includes(currentPath)) {
-            link.classList.add('active');
-            const section = link.closest('.sidebar-section');
-            if (section) section.classList.add('active');
-        }
-    });
+    window.addEventListener('hashchange', activateMatchingItem);
 
     window.addEventListener('scroll', () => {
         if (activeSource && panel.classList.contains('is-open')) {

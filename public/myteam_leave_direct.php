@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@ $moduleNavItems = [
     ['label' => 'Expenses & Travel', 'url' => 'user-expenses.php'],
     ['label' => 'Timesheet', 'url' => 'timesheet.php'],
     ['label' => 'Profile Changes', 'url' => '#'],
-    ['label' => 'Performance', 'url' => 'user-performance.php'],
+    ['label' => 'Performance', 'url' => 'myteam_performance.php'],
     ['label' => 'Hiring', 'url' => '#'],
 ];
 $subNavItems = [

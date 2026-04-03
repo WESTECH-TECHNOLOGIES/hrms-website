@@ -70,7 +70,7 @@ $performanceBody = '
         </div>
     </div>
 </div>';
- $performanceScript = <<<'JS'
+$performanceScript = <<<'JS'
     const pipEmpty = document.getElementById('pip-empty-state');
     const pipDemo = document.getElementById('pip-demo-state');
     document.querySelector('.performance-section .action')?.addEventListener('click', function () {

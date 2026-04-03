@@ -81,7 +81,7 @@ $performanceBody = '
         <button type="button" class="action" id="save-competencies-btn">Save changes</button>
     </div>
 </div>';
- $performanceScript = <<<'JS'
+$performanceScript = <<<'JS'
     const competenciesView = document.getElementById('competencies-view');
     const competenciesReadonly = document.getElementById('competencies-readonly');
     const competenciesEditor = document.getElementById('competencies-editor');

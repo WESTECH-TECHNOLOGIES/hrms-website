@@ -1089,6 +1089,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
     render(hashToView[initialHash] || 'all');
+
+    window.addEventListener('hashchange', () => {
+        const currentHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+        render(hashToView[currentHash] || 'all');
+    });
 });
 </script>
 HTML;

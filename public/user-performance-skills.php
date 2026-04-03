@@ -86,7 +86,7 @@ $performanceBody = '
         </div>
     </div>
 </div>';
- $performanceScript = <<<'JS'
+$performanceScript = <<<'JS'
     const skillsGroup = document.getElementById('skills-group');
     const skillsRows = Array.from(document.querySelectorAll('.skill-row'));
     const skillsGoalsEmpty = document.getElementById('skills-goals-empty');

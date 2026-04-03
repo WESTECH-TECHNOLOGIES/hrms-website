@@ -13,7 +13,7 @@ $moduleNavItems = [
     ['label' => 'Expenses & Travel', 'url' => 'user-expenses.php'],
     ['label' => 'Timesheet', 'url' => 'timesheet.php'],
     ['label' => 'Profile Changes', 'url' => '#'],
-    ['label' => 'Performance', 'url' => 'user-performance.php'],
+    ['label' => 'Performance', 'url' => 'myteam_performance.php'],
     ['label' => 'Hiring', 'url' => '#'],
 ];
 
@@ -164,89 +164,468 @@ $legendItems = [
 ob_start();
 ?>
 <style>
-    .summary-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px;flex-wrap:wrap}
-    .summary-group-btn{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 14px;border:1px solid #c7b8ef;border-radius:3px;background:#f8f5ff;color:#4f3c9a;font-size:12px;font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(79,60,154,.04)}
-    .report-tabs{display:flex;align-items:center;flex-wrap:wrap}
-    .report-tabs a{display:inline-flex;align-items:center;height:34px;padding:0 16px;border:1px solid #e5eaf2;background:#fff;color:#4b5563;font-size:12px;text-decoration:none}
-    .report-tabs a + a{margin-left:-1px}
-    .report-tabs a.active{background:#f7f3ff;color:#4f3c9a;border-color:#d9d0f2}
-
-    .summary-top-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .status-card,.metric-card,.calendar-card{background:#fff;border:1px solid #e5eaf2;border-radius:2px;box-shadow:0 1px 0 rgba(18,22,33,.02)}
-    .status-card{padding:16px 18px 14px;min-height:134px}
-    .status-card h2{margin:0 0 14px;font-size:15px;font-weight:500;color:#2b3340}
-    .avatar-strip{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
-    .avatar-chip{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:58px}
-    .avatar-chip img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #edf1f7;box-shadow:0 1px 1px rgba(15,23,42,.06)}
-    .avatar-chip span{max-width:54px;font-size:10px;color:#2f3640;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-    .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
-    .metric-card{display:flex;flex-direction:column;gap:10px;padding:16px 18px 14px;min-height:112px;position:relative;overflow:hidden}
-    .metric-card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:999px}
-    .accent-cyan::before{background:#62c4d7}
-    .accent-plum::before{background:#cf8ed1}
-    .accent-green::before{background:#a6bf44}
-    .accent-gold::before{background:#f0bf2e}
-    .metric-label{font-size:12px;color:#2b3340;padding-left:8px}
-    .metric-value{font-size:30px;line-height:1;font-weight:700;color:#111827;padding-left:8px}
-    .metric-link{margin-top:auto;font-size:12px;color:#7166b8;text-decoration:none;align-self:flex-end}
-
-    .calendar-card{margin-top:18px;padding:16px 16px 14px}
-    .calendar-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-    .calendar-title{font-size:15px;font-weight:500;color:#2b3340}
-    .calendar-nav{display:inline-flex;align-items:center;gap:10px}
-    .calendar-nav-btn{width:22px;height:22px;border:0;border-radius:2px;background:#6d4dc1;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
-    .calendar-month{font-size:12px;color:#374151;font-weight:500}
-
-    .calendar-scroll{overflow-x:auto}
-    .calendar-grid{min-width:1120px}
-    .calendar-columns{display:grid;grid-template-columns:240px repeat(30,minmax(26px,1fr));align-items:stretch}
-    .calendar-head{padding:0 0 10px;border-bottom:1px solid #eef2f7}
-    .calendar-head .calendar-name-spacer{height:1px}
-    .calendar-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:10px;color:#40495a;padding-bottom:2px}
-    .calendar-day span{font-size:12px;font-weight:500;color:#5f6777}
-    .calendar-rows{display:flex;flex-direction:column}
-    .calendar-row{display:grid;grid-template-columns:240px repeat(30,minmax(26px,1fr));align-items:center;min-height:34px}
-    .calendar-employee{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 0;color:#2b3340;font-size:12px}
-    .calendar-employee img{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:0 0 auto}
-    .calendar-employee span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .calendar-cell{display:flex;align-items:center;justify-content:center;height:24px;margin:4px 1px;border-radius:999px;font-size:11px;color:#7a8494;background:transparent}
-    .calendar-cell.is-wfh{background:#74c6d7;color:#fff}
-    .calendar-cell.is-od{background:#d278c7;color:#fff}
-    .calendar-cell.is-paid{background:#63c9d4;color:#fff}
-    .calendar-cell.is-unpaid{background:#cfc0a3;color:#fff}
-    .calendar-cell.is-noatt{background:#f0a0a0;color:#fff}
-    .calendar-cell.is-weekly{background:#f3c13f;color:#fff}
-    .calendar-cell.is-holiday{background:#a9c93f;color:#fff}
-    .calendar-cell.is-leave{background:#7fc6e8;color:#fff}
-    .calendar-cell.is-multi{background:#ed7f7f;color:#fff}
-    .calendar-cell.is-wfhod{background:#9d87d7;color:#fff}
-    .calendar-legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;border-top:1px solid #eef2f7;margin-top:10px;padding-top:12px}
-    .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#7b8393;white-space:nowrap}
-    .legend-dot{width:10px;height:10px;border-radius:50%}
-    .legend-wfh{background:#9d87d7}
-    .legend-od{background:#cf7cc9}
-    .legend-paid{background:#62c4d7}
-    .legend-unpaid{background:#c9be96}
-    .legend-noatt{background:#ee8888}
-    .legend-weekly{background:#f4c44f}
-    .legend-holiday{background:#a8c83d}
-    .legend-leave{background:#62a1e8}
-    .legend-multi{background:#ef7f7f}
-    .legend-wfhod{background:#8e6cc7}
-
-    @media (max-width:1180px){
-        .summary-top-grid,.metric-grid{grid-template-columns:1fr 1fr}
+    .summary-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 6px 0 18px;
+        flex-wrap: wrap
     }
-    @media (max-width:860px){
-        .summary-top-grid,.metric-grid{grid-template-columns:1fr}
-        .summary-toolbar{align-items:flex-start}
-        .report-tabs{width:100%}
-        .report-tabs a{flex:1 1 33%}
+
+    .summary-group-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 34px;
+        padding: 0 14px;
+        border: 1px solid #c7b8ef;
+        border-radius: 3px;
+        background: #f8f5ff;
+        color: #4f3c9a;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: inset 0 0 0 1px rgba(79, 60, 154, .04)
     }
-    @media (max-width:720px){
-        .calendar-card{padding:12px}
-        .calendar-grid{min-width:980px}
+
+    .report-tabs {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap
+    }
+
+    .report-tabs a {
+        display: inline-flex;
+        align-items: center;
+        height: 34px;
+        padding: 0 16px;
+        border: 1px solid #e5eaf2;
+        background: #fff;
+        color: #4b5563;
+        font-size: 12px;
+        text-decoration: none
+    }
+
+    .report-tabs a+a {
+        margin-left: -1px
+    }
+
+    .report-tabs a.active {
+        background: #f7f3ff;
+        color: #4f3c9a;
+        border-color: #d9d0f2
+    }
+
+    .summary-top-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px
+    }
+
+    .status-card,
+    .metric-card,
+    .calendar-card {
+        background: #fff;
+        border: 1px solid #e5eaf2;
+        border-radius: 2px;
+        box-shadow: 0 1px 0 rgba(18, 22, 33, .02)
+    }
+
+    .status-card {
+        padding: 16px 18px 14px;
+        min-height: 134px
+    }
+
+    .status-card h2 {
+        margin: 0 0 14px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #2b3340
+    }
+
+    .avatar-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-start
+    }
+
+    .avatar-chip {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        min-width: 58px
+    }
+
+    .avatar-chip img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #edf1f7;
+        box-shadow: 0 1px 1px rgba(15, 23, 42, .06)
+    }
+
+    .avatar-chip span {
+        max-width: 54px;
+        font-size: 10px;
+        color: #2f3640;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px
+    }
+
+    .metric-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 18px 14px;
+        min-height: 112px;
+        position: relative;
+        overflow: hidden
+    }
+
+    .metric-card::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 14px;
+        bottom: 14px;
+        width: 4px;
+        border-radius: 999px
+    }
+
+    .accent-cyan::before {
+        background: #62c4d7
+    }
+
+    .accent-plum::before {
+        background: #cf8ed1
+    }
+
+    .accent-green::before {
+        background: #a6bf44
+    }
+
+    .accent-gold::before {
+        background: #f0bf2e
+    }
+
+    .metric-label {
+        font-size: 12px;
+        color: #2b3340;
+        padding-left: 8px
+    }
+
+    .metric-value {
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 700;
+        color: #111827;
+        padding-left: 8px
+    }
+
+    .metric-link {
+        margin-top: auto;
+        font-size: 12px;
+        color: #7166b8;
+        text-decoration: none;
+        align-self: flex-end
+    }
+
+    .calendar-card {
+        margin-top: 18px;
+        padding: 16px 16px 14px
+    }
+
+    .calendar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+        flex-wrap: wrap
+    }
+
+    .calendar-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: #2b3340
+    }
+
+    .calendar-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px
+    }
+
+    .calendar-nav-btn {
+        width: 22px;
+        height: 22px;
+        border: 0;
+        border-radius: 2px;
+        background: #6d4dc1;
+        color: #fff;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center
+    }
+
+    .calendar-month {
+        font-size: 12px;
+        color: #374151;
+        font-weight: 500
+    }
+
+    .calendar-scroll {
+        overflow-x: auto
+    }
+
+    .calendar-grid {
+        min-width: 1120px
+    }
+
+    .calendar-columns {
+        display: grid;
+        grid-template-columns: 240px repeat(30, minmax(26px, 1fr));
+        align-items: stretch
+    }
+
+    .calendar-head {
+        padding: 0 0 10px;
+        border-bottom: 1px solid #eef2f7
+    }
+
+    .calendar-head .calendar-name-spacer {
+        height: 1px
+    }
+
+    .calendar-day {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 2px;
+        font-size: 10px;
+        color: #40495a;
+        padding-bottom: 2px
+    }
+
+    .calendar-day span {
+        font-size: 12px;
+        font-weight: 500;
+        color: #5f6777
+    }
+
+    .calendar-rows {
+        display: flex;
+        flex-direction: column
+    }
+
+    .calendar-row {
+        display: grid;
+        grid-template-columns: 240px repeat(30, minmax(26px, 1fr));
+        align-items: center;
+        min-height: 34px
+    }
+
+    .calendar-employee {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px 8px 0;
+        color: #2b3340;
+        font-size: 12px
+    }
+
+    .calendar-employee img {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex: 0 0 auto
+    }
+
+    .calendar-employee span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .calendar-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 24px;
+        margin: 4px 1px;
+        border-radius: 999px;
+        font-size: 11px;
+        color: #7a8494;
+        background: transparent
+    }
+
+    .calendar-cell.is-wfh {
+        background: #74c6d7;
+        color: #fff
+    }
+
+    .calendar-cell.is-od {
+        background: #d278c7;
+        color: #fff
+    }
+
+    .calendar-cell.is-paid {
+        background: #63c9d4;
+        color: #fff
+    }
+
+    .calendar-cell.is-unpaid {
+        background: #cfc0a3;
+        color: #fff
+    }
+
+    .calendar-cell.is-noatt {
+        background: #f0a0a0;
+        color: #fff
+    }
+
+    .calendar-cell.is-weekly {
+        background: #f3c13f;
+        color: #fff
+    }
+
+    .calendar-cell.is-holiday {
+        background: #a9c93f;
+        color: #fff
+    }
+
+    .calendar-cell.is-leave {
+        background: #7fc6e8;
+        color: #fff
+    }
+
+    .calendar-cell.is-multi {
+        background: #ed7f7f;
+        color: #fff
+    }
+
+    .calendar-cell.is-wfhod {
+        background: #9d87d7;
+        color: #fff
+    }
+
+    .calendar-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        justify-content: center;
+        border-top: 1px solid #eef2f7;
+        margin-top: 10px;
+        padding-top: 12px
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 10px;
+        color: #7b8393;
+        white-space: nowrap
+    }
+
+    .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%
+    }
+
+    .legend-wfh {
+        background: #9d87d7
+    }
+
+    .legend-od {
+        background: #cf7cc9
+    }
+
+    .legend-paid {
+        background: #62c4d7
+    }
+
+    .legend-unpaid {
+        background: #c9be96
+    }
+
+    .legend-noatt {
+        background: #ee8888
+    }
+
+    .legend-weekly {
+        background: #f4c44f
+    }
+
+    .legend-holiday {
+        background: #a8c83d
+    }
+
+    .legend-leave {
+        background: #62a1e8
+    }
+
+    .legend-multi {
+        background: #ef7f7f
+    }
+
+    .legend-wfhod {
+        background: #8e6cc7
+    }
+
+    @media (max-width:1180px) {
+
+        .summary-top-grid,
+        .metric-grid {
+            grid-template-columns: 1fr 1fr
+        }
+    }
+
+    @media (max-width:860px) {
+
+        .summary-top-grid,
+        .metric-grid {
+            grid-template-columns: 1fr
+        }
+
+        .summary-toolbar {
+            align-items: flex-start
+        }
+
+        .report-tabs {
+            width: 100%
+        }
+
+        .report-tabs a {
+            flex: 1 1 33%
+        }
+    }
+
+    @media (max-width:720px) {
+        .calendar-card {
+            padding: 12px
+        }
+
+        .calendar-grid {
+            min-width: 980px
+        }
     }
 </style>
 
@@ -256,7 +635,8 @@ ob_start();
     </a>
     <div class="report-tabs" aria-label="Report scope">
         <?php foreach ($reportTabs as $tab): ?>
-            <a href="<?= htmlspecialchars($tab['url'], ENT_QUOTES, 'UTF-8') ?>" class="<?= !empty($tab['active']) ? 'active' : '' ?>">
+            <a href="<?= htmlspecialchars($tab['url'], ENT_QUOTES, 'UTF-8') ?>"
+                class="<?= !empty($tab['active']) ? 'active' : '' ?>">
                 <?= htmlspecialchars($tab['label'], ENT_QUOTES, 'UTF-8') ?>
             </a>
         <?php endforeach; ?>
@@ -269,7 +649,8 @@ ob_start();
         <div class="avatar-strip">
             <?php foreach ($whoIsOffToday as $person): ?>
                 <div class="avatar-chip">
-                    <img src="<?= htmlspecialchars($person['avatar'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($person['name'], ENT_QUOTES, 'UTF-8') ?>">
+                    <img src="<?= htmlspecialchars($person['avatar'], ENT_QUOTES, 'UTF-8') ?>"
+                        alt="<?= htmlspecialchars($person['name'], ENT_QUOTES, 'UTF-8') ?>">
                     <span><?= htmlspecialchars($person['name'], ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             <?php endforeach; ?>
@@ -281,7 +662,8 @@ ob_start();
         <div class="avatar-strip">
             <?php foreach ($notInYetToday as $person): ?>
                 <div class="avatar-chip">
-                    <img src="<?= htmlspecialchars($person['avatar'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($person['name'], ENT_QUOTES, 'UTF-8') ?>">
+                    <img src="<?= htmlspecialchars($person['avatar'], ENT_QUOTES, 'UTF-8') ?>"
+                        alt="<?= htmlspecialchars($person['name'], ENT_QUOTES, 'UTF-8') ?>">
                     <span><?= htmlspecialchars($person['name'], ENT_QUOTES, 'UTF-8') ?></span>
                 </div>
             <?php endforeach; ?>
@@ -303,9 +685,11 @@ ob_start();
     <div class="calendar-header">
         <div class="calendar-title">Team calendar</div>
         <div class="calendar-nav">
-            <button type="button" class="calendar-nav-btn" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="calendar-nav-btn" aria-label="Previous month"><i
+                    class="fa-solid fa-chevron-left"></i></button>
             <div class="calendar-month">Apr 2026</div>
-            <button type="button" class="calendar-nav-btn" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+            <button type="button" class="calendar-nav-btn" aria-label="Next month"><i
+                    class="fa-solid fa-chevron-right"></i></button>
         </div>
     </div>
 
@@ -325,12 +709,14 @@ ob_start();
                 <?php foreach ($calendarRows as $row): ?>
                     <div class="calendar-row">
                         <div class="calendar-employee">
-                            <img src="<?= htmlspecialchars($row['avatar'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?>">
+                            <img src="<?= htmlspecialchars($row['avatar'], ENT_QUOTES, 'UTF-8') ?>"
+                                alt="<?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?>">
                             <span><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
                         <?php foreach ($calendarDays as $day): ?>
                             <?php $status = $row['days'][$day['day']] ?? null; ?>
-                            <div class="calendar-cell<?= $status ? ' is-' . htmlspecialchars($status, ENT_QUOTES, 'UTF-8') : '' ?>">
+                            <div
+                                class="calendar-cell<?= $status ? ' is-' . htmlspecialchars($status, ENT_QUOTES, 'UTF-8') : '' ?>">
                                 <?= (int) $day['day'] ?>
                             </div>
                         <?php endforeach; ?>
